@@ -50,20 +50,21 @@ resource "google_container_node_pool" "preemptible_nodes" {
   name       = "preemptible-nodes"
   location   = "us-east1-c"
   cluster    = google_container_cluster.cluster.name
-  node_count = 2
+  node_count = 1
 
   node_config {
-    # Let's try the new types!
-    machine_type = "e2-small"
+    # Older type, but the cheapest on Spot that fits our pods. Fall back to e2-small if unavailable
+    machine_type = "g1-small"
 
     # Ensure we're using containerd-based images to work with GKE 1.24+
     image_type = "COS_CONTAINERD"
 
-    # More cost-saving: preemptible instances are cheaper
-    preemptible = true
+    # More cost-saving: Spot VMs are as cheap as preemptible ones, without the 24h max lifetime
+    spot = true
 
-    # More cost-saving: 30GB total storage is included in the always-free tier
-    disk_size_gb = 15
+    # More cost-saving: 30GB total of *standard* storage is included in the always-free tier
+    disk_size_gb = 30
+    disk_type    = "pd-standard"
 
     # TODO find out what this does
     metadata = {
@@ -78,6 +79,15 @@ resource "google_container_node_pool" "preemptible_nodes" {
       "https://www.googleapis.com/auth/servicecontrol",
       "https://www.googleapis.com/auth/trace.append",
       "https://www.googleapis.com/auth/ndev.clouddns.readwrite", # Manage DNS from k8s
+    ]
+  }
+
+  # GKE sets these itself; trying to unset them makes the provider send an empty
+  # update, which the API rejects with a 400
+  lifecycle {
+    ignore_changes = [
+      node_config[0].kubelet_config,
+      node_config[0].resource_labels,
     ]
   }
 }

@@ -7,7 +7,7 @@ metadata:
   labels:
     app: blog
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: blog
@@ -38,7 +38,7 @@ metadata:
   labels:
     app: antipodes
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: antipodes
