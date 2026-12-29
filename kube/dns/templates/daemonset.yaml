@@ -20,7 +20,6 @@ spec:
         image: pluies/gcloud_dns_updater
         resources:
           limits:
-            cpu: 10m
             memory: 64Mi
           requests:
             cpu: 10m

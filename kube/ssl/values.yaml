@@ -3,7 +3,6 @@ cert-manager:
   # Cert-manager resources
   resources:
     limits:
-      cpu: 20m
       memory: 64Mi
     requests:
       cpu: 20m
@@ -12,7 +11,6 @@ cert-manager:
   webhook:
     resources:
       limits:
-        cpu: 50m
         memory: 64Mi
       requests:
         cpu: 10m
@@ -21,7 +19,6 @@ cert-manager:
   cainjector:
     resources:
       limits:
-        cpu: 20m
         memory: 64Mi
       requests:
         cpu: 20m
