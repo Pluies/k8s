@@ -10,6 +10,7 @@ antipodes:
   # NB: that _looks_ like a secret... But actually needs to be in the HTML
   # source of the webpage, so no secret at all.
   google_maps_api_key: AIzaSyAdHQ05Rzxj2GOfcdKFJ3T2O0JOoGmktlU
+  rails_secret_name: "antipodes-secret"
 
 # Use the nginx ingress controller to serve Ingress resources
 ingress-nginx:

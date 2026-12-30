@@ -61,9 +61,8 @@ spec:
         env:
         - name: GOOGLE_MAPS_API_KEY
           value: {{ $.Values.antipodes.google_maps_api_key }}
-        # Created out-of-band, see kube/web/README.md
         - name: SECRET_KEY_BASE
           valueFrom:
             secretKeyRef:
-              name: antipodes
+              name: {{ $.Values.antipodes.rails_secret_name }}
               key: SECRET_KEY_BASE
