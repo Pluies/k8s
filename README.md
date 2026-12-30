@@ -3,20 +3,17 @@ k8s!
 
 This repo is the infrastructure-as-code for my Kubernetes cluster.
 
-It contains two major parts:
-
 Terraform
 ---------
 
-[Terraform](https://www.terraform.io/) is used to set up the Google Cloud side of
-things, mainly around setting up the GKE cluster itself and setting up firewalls
-as needed.
+[Terraform](https://www.terraform.io/) is used to set up everything, from Kubernetes itself to the 
+applications that run on it.
 
-You'll need to create a [GCloud storage bucket](https://cloud.google.com/storage/docs/creating-buckets) in the [Google Cloud Console](https://console.cloud.google.com/storage/browser)
-to store the Terraform state file.
+You'll need to create a [GCloud storage bucket](https://cloud.google.com/storage/docs/creating-buckets)
+in the [Google Cloud Console](https://console.cloud.google.com/storage/browser) to store the
+Terraform state file.
 
-Once this bucket is created, you can initialise the repository. In the `terraform/`
-folder, run:
+Once this bucket is created, you can initialise the repository. In the `terraform/` folder:
 
 ```sh
 # Ensure you're logged into gcloud
@@ -35,34 +32,5 @@ terraform plan
 terraform apply
 ```
 
-Kubefiles
----------
-
-Once the GKE cluster is up and running, we need to install everything we need on
-it. One way to do so is raw yaml kubefiles, but I've grown used to [Helm](https://helm.sh/)
-and I really like the templating support and auto-ordering of elements (so that
-a ConfigMap gets applied before the Deployment that relies on it, regardless of
-whether it's before it in the file or not).
-
-To install things:
-
-- Create the namespaces:
-```
-kubectl apply -f kube/namespaces.yaml
-```
-
-- Install DNS management:
-```
-helm upgrade --install --namespace dns dns kube/dns/
-```
-
-- Install cert-manager for TLS certificates:
-```
-kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/v1.9.0/cert-manager.crds.yaml
-helm upgrade --install --namespace cert-manager cert-manager kube/ssl/
-```
-
-- Install the web apps:
-```
-helm upgrade --install --namespace web web kube/web/
-```
+This will create the cluster and install applications on it. You may need to run it twice at first,
+as terraform will refuse to create the ClusterIssuer until its CRDs are set up.

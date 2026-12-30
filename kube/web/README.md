@@ -1,11 +1,7 @@
-Create the namespace and install the web assets:
-```
-kubectl create ns web
-kubectl -n web create secret generic antipodes --from-literal=SECRET_KEY_BASE=$(openssl rand -hex 64)
-helm upgrade --install --namespace web web .
-```
+Installed by Terraform, see `terraform/web.tf`.
 
-Note: relies on CRDs from `../ssl`!
+Note: relies on CRDs from `../cert-manager-crds`, and on the namespace and secret in
+`terraform/web.tf`.
 
 Antipodes is published to `ghcr.io/pluies/antipodes:latest` by its GitHub Action.
 To pick up a new build:
