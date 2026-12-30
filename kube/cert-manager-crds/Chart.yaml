@@ -5,9 +5,9 @@
 # templates/crds.yaml is the upstream file, plus an annotation so that Helm never
 # deletes the CRDs: that would delete every certificate and issuer with them.
 # To update it, from this folder:
-#   curl -sSfL https://github.com/cert-manager/cert-manager/releases/download/v1.9.1/cert-manager.crds.yaml \
-#     | awk '{print} /^  name: .*cert-manager\.io$/ {print "  annotations:\n    helm.sh/resource-policy: keep"}' \
+#   curl -sSfL https://github.com/cert-manager/cert-manager/releases/download/v1.22.0/cert-manager.crds.yaml \
+#     | awk '{print} /^  name: .*cert-manager\.io"$/ {print "  annotations:\n    helm.sh/resource-policy: keep"}' \
 #     > templates/crds.yaml
 apiVersion: v2
 name: cert-manager-crds
-version: 1.9.1
+version: 1.22.0

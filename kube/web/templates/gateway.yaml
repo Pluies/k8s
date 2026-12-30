@@ -1,0 +1,87 @@
+---
+# Envoy config for ingress: listen on ports 80 and 443, as we don't have a load-balancer. Everything is sized for small nodes.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: web
+  namespace: {{ $.Values.namespace }}
+spec:
+  concurrency: 1
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        type: ClusterIP
+      envoyDaemonSet:
+        container:
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              template:
+                spec:
+                  containers:
+                  - name: envoy
+                    ports:
+                    # Envoy Gateway maps privileged ports to 10000 + port
+                    - containerPort: 10080
+                      hostPort: 80
+                      protocol: TCP
+                    - containerPort: 10443
+                      hostPort: 443
+                      protocol: TCP
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: web
+  namespace: {{ $.Values.namespace }}
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  gatewayClassName: envoy
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: web
+  listeners:
+  - name: http
+    port: 80
+    protocol: HTTP
+  - name: blog
+    hostname: blog.florentdelannoy.com
+    port: 443
+    protocol: HTTPS
+    tls:
+      certificateRefs:
+      - name: blog-ingress-tls
+  - name: kube
+    hostname: kube.florentdelannoy.com
+    port: 443
+    protocol: HTTPS
+    tls:
+      certificateRefs:
+      - name: kube-ingress-tls
+  - name: antipodes
+    hostname: antipodes.plui.es
+    port: 443
+    protocol: HTTPS
+    tls:
+      certificateRefs:
+      - name: antipodes-ingress-tls

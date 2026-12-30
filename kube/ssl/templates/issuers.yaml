@@ -16,8 +16,11 @@ spec:
     # Enable the HTTP-01 challenge provider
     solvers:
     - http01:
-        ingress:
-          class: nginx
+        gatewayHTTPRoute:
+          parentRefs:
+          - name: web
+            namespace: web
+            sectionName: http
       selector: {}
 ---
 apiVersion: cert-manager.io/v1
@@ -37,6 +40,9 @@ spec:
     # Enable the HTTP-01 challenge provider
     solvers:
     - http01:
-        ingress:
-          class: nginx
+        gatewayHTTPRoute:
+          parentRefs:
+          - name: web
+            namespace: web
+            sectionName: http
       selector: {}

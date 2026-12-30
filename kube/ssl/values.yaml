@@ -1,5 +1,9 @@
 ---
 cert-manager:
+  # Create certificates for our Gateway
+  config:
+    gatewayAPI:
+      enabled: true
   # Cert-manager resources
   resources:
     limits:

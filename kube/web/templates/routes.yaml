@@ -1,0 +1,49 @@
+---
+# Redirect to HTTPS by default
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: https-redirect
+  namespace: {{ $.Values.namespace }}
+spec:
+  parentRefs:
+  - name: web
+    sectionName: http
+  rules:
+  - filters:
+    - type: RequestRedirect
+      requestRedirect:
+        scheme: https
+        statusCode: 301
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: blog
+  namespace: {{ $.Values.namespace }}
+spec:
+  parentRefs:
+  - name: web
+    sectionName: blog
+  - name: web
+    sectionName: kube
+  rules:
+  - backendRefs:
+    - name: blog
+      port: 80
+
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: antipodes
+  namespace: {{ $.Values.namespace }}
+spec:
+  parentRefs:
+  - name: web
+    sectionName: antipodes
+  rules:
+  - backendRefs:
+    - name: antipodes
+      port: 80
