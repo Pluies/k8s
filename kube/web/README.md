@@ -1,6 +1,6 @@
 Installed by Terraform, see `terraform/web.tf`.
 
-Note: relies on CRDs from `../cert-manager-crds`, and on the namespace and secret in
+Note: relies on the CRDs installed by `terraform/envoy-gateway.tf`, and on the namespace and secret in
 `terraform/web.tf`.
 
 Antipodes is published to `ghcr.io/pluies/antipodes:latest` by its GitHub Action.

@@ -20,10 +20,9 @@ resource "kubernetes_secret_v1" "antipodes_rails" {
 }
 
 resource "helm_release" "web" {
-  name              = "web"
-  namespace         = kubernetes_namespace_v1.web.metadata[0].name
-  chart             = "${path.module}/../kube/web"
-  dependency_update = true
+  name      = "web"
+  namespace = kubernetes_namespace_v1.web.metadata[0].name
+  chart     = "${path.module}/../kube/web"
 
   values = [yamlencode({
     chartHash = local.chart_hashes["web"]
@@ -31,4 +30,9 @@ resource "helm_release" "web" {
       "rails_secret_name" = kubernetes_secret_v1.antipodes_rails.metadata[0].name
     }
   })]
+
+  depends_on = [
+    helm_release.cert_manager,
+    helm_release.envoy_gateway,
+  ]
 }

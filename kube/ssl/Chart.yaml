@@ -2,8 +2,9 @@
 apiVersion: v2
 name: ssl
 version: 1.0.0
+# After changing a version here, run `helm dependency update kube/ssl` before applying
 dependencies:
 - name: cert-manager
-  version: 1.9.1
+  version: 1.22.0
   repository: https://charts.jetstack.io
 

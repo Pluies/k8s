@@ -26,5 +26,7 @@ resource "helm_release" "cert_manager" {
 
   depends_on = [
     helm_release.cert_manager_crds,
+    # cert-manager only looks for the Gateway API's CRDs when it starts
+    helm_release.envoy_gateway,
   ]
 }

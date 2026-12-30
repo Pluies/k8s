@@ -1,25 +1,7 @@
 namespace: web
 
-certbot:
-  email: florent.delannoy
-  email_domain: gmail.com
-  domains: blog.florentdelannoy.com,kube.florentdelannoy.com
-  secret_name: certbot-secret
-
 antipodes:
   # NB: that _looks_ like a secret... But actually needs to be in the HTML
   # source of the webpage, so no secret at all.
   google_maps_api_key: AIzaSyAdHQ05Rzxj2GOfcdKFJ3T2O0JOoGmktlU
   rails_secret_name: "antipodes-secret"
-
-# Use the nginx ingress controller to serve Ingress resources
-ingress-nginx:
-  controller:
-    kind: DaemonSet
-    hostPort:
-      enabled: true
-      ports:
-        http: 80
-        https: 443
-    service:
-      type: ClusterIP
